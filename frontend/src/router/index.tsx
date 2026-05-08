@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, type ReactNode } from 'react';
 import { createBrowserRouter } from 'react-router-dom';
 import { ProtectedRoute } from './route_guards';
 import { AppLayout } from '../components/layout/AppLayout';
@@ -17,7 +17,7 @@ const ContactPage = lazy(() => import('../pages/contact/ContactPage').then((m) =
 const ForbiddenPage = lazy(() => import('../pages/error/ForbiddenPage').then((m) => ({ default: m.ForbiddenPage })));
 const NotFoundPage = lazy(() => import('../pages/error/NotFoundPage').then((m) => ({ default: m.NotFoundPage })));
 
-function SuspenseWrapper({ children }: { children: React.ReactNode }) {
+function SuspenseWrapper({ children }: { children: ReactNode }) {
   return <Suspense fallback={<div className="flex min-h-[50vh] items-center justify-center"><Spin size="large" /></div>}>{children}</Suspense>;
 }
 
